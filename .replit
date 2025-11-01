@@ -87,3 +87,6 @@ support = false
 build = "./node_modules/jisp/bin/jisp src/build.lisp"
 publicDir = "public"
 deploymentTarget = "static"
+
+[agent]
+expertMode = true
