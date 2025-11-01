@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html><head><meta http-equiv="content-type" content="text/html; charset=utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no"/>
+<meta name="google-site-verification" content="LePGaCVPN5G9JsB_wdxPZJU99-E0eeRF2YEAVyHuGzk"/>
+<script src="index.js"></script>
+<link rel="stylesheet" href="https://unpkg.com/@highlightjs/cdn-assets@11.7.0/styles/default.min.css" type="text/css"/>
+<link rel="stylesheet" href="style.css" type="text/css"/></head><body><h2>Unraveling the Jisp Enigma: Why, Oh Why?</h2>
+<p>So there I was, staring into the abyss of endless code, when a thought struck me like a bolt from the blue: Why am I living by the rules of someone else's game? That's when <a href="https://mitranim.com/jisp/">Jisp</a> swaggered into my life, all charm and strange syntax, a brainchild of <a href="https://mitranim.com">Nelo Mitranim</a> that’s essentially Lisp and JavaScript caught in a blender. It’s like they’ve made a pact to blend the funky elegance of Lisp with the down-to-earth robustness of JavaScript.</p>
+<p>Now, before you raise an eyebrow and mumble &quot;midlife crisis,&quot; hear me out. Jisp isn’t just another tool; it’s the Lisp-to-JS compiler that refuses to sit in the corner. It's about taking any JavaScript you've got lying around and letting Jisp work its magic without so much as a raised eyebrow. And believe it or not, this isn’t just theoretical banter – it’s been through the gauntlet of production.</p>
+<p>But here's the juicy bit: Lisp macros give you the kind of power that has you asking, &quot;What's the code I want to write?&quot; rather than meekly accepting a framework's decree of &quot;Thou shalt write code this way.&quot; It’s like finally being handed the reins after being a passenger for so long. You start to carve out the reality you want, not just the one you're handed.</p>
+<p>Inspired by Paul Graham's saying of <a href="http://www.paulgraham.com/power.html">optimizing for less code</a>, Jisp isn't just about writing code; it's about writing less and doing more. It's about that rush you get when you realize that you can slice through problems like a hot knife through butter.</p>
+<p>This space? It's where I'll be spilling the beans on all the absurdly clever (and occasionally harebrained) feats pulled off with Jisp. We're talking real 'Eureka!' moments sprinkled with enough humor to tickle a statue. Because coding without a pinch of fun is like a pub without beer – utterly pointless.</p>
+<p>So, welcome to the dojo of Jisp, where the only rule is that there are no rules.</p>
+<p>As for the sass and irreverent humor peppered throughout this text? That's the GPT-4 effect, infusing a bit of Ricky Gervais-esque mischief into the mix. And those whimsically on-point images? That's the magic of DALL-E 3 for you. Sure, my natural narrative style might be as dry as a tax return, but with this dynamic duo, we're turning the bland into grand!</p>
+<p><a href="https://replit.com/@ilyaovdin/jisp-gems">fork it on replit</a></p>
+<h2 id="table-of-contents">Table of Contents</h2><ul id="tableContents" class="table-contents"></ul><h2>The Jisp-troduction: For the Love of Parentheses</h2>
+<p><img src="/img/pile_of_parentheses.png" alt="A stick figure standing next to a huge pile of parentheses."></p>
+<p>Alright, let's dive into this quirky world of Jisp. If you're scratching your head thinking &quot;What the hell is Jisp?&quot; and desperately need a guide, check <a href="https://mitranim.com/jisp/">this out</a>. But for now, stick with me; I'll give you the lowdown.</p>
+<h3>Variables: Just like Javascript, but Drunk</h3>
+<p>Javascript, our old pal:</p>
+<pre><code class="language-javascript">a = <span class="hljs-number">1</span>;
+b = <span class="hljs-string">&quot;hello world&quot;</span>;
+c = <span class="hljs-literal">true</span>;
+</code></pre>
+<p>Jisp, after a few beers:</p>
+<pre><code class="language-clojure">(<span class="hljs-name"><span class="hljs-built_in">=</span></span> a <span class="hljs-number">1</span>
+   b <span class="hljs-string">&quot;hello world&quot;</span>
+   c <span class="hljs-literal">true</span>)
+</code></pre>
+<p>Notice anything different? Yeah, the equals sign got a promotion.</p>
+<h3>Objects: Like Building with Lego, But They’re All Square</h3>
+<p>Javascript, playing it cool:</p>
+<pre><code class="language-javascript">{ 
+  <span class="hljs-attr">a</span>: <span class="hljs-number">1</span>,
+  <span class="hljs-attr">b</span>: <span class="hljs-string">&quot;hello world&quot;</span>,
+  <span class="hljs-attr">c</span>: <span class="hljs-literal">true</span> 
+}
+</code></pre>
+<p>Jisp, the abstract artist:</p>
+<pre><code class="language-clojure">(: a <span class="hljs-number">1</span>
+   b <span class="hljs-string">&quot;hello world&quot;</span>
+   c <span class="hljs-literal">true</span>)
+</code></pre>
+<p>Objects in Jisp are basically a stylish way to say, &quot;Look, I can use colons too!&quot;</p>
+<h3>Math: Because Numbers Need Love as Well</h3>
+<p>Javascript, your high school math teacher:</p>
+<pre><code class="language-javascript"><span class="hljs-number">1</span> + <span class="hljs-number">2</span> + <span class="hljs-number">3</span>;
+(<span class="hljs-number">1</span> + <span class="hljs-number">2</span>) * <span class="hljs-number">3</span>
+</code></pre>
+<p>Jisp, your drunk uncle at a party:</p>
+<pre><code class="language-clojure">(<span class="hljs-name"><span class="hljs-built_in">+</span></span> <span class="hljs-number">1</span> <span class="hljs-number">2</span> <span class="hljs-number">3</span>)
+(<span class="hljs-name"><span class="hljs-built_in">*</span></span> (<span class="hljs-name"><span class="hljs-built_in">+</span></span> <span class="hljs-number">1</span> <span class="hljs-number">2</span>) <span class="hljs-number">3</span>)
+</code></pre>
+<p>Yeah, it’s ugly. But so is math. We deal with it.</p>
+<h3>Functions: Where the Magic Happens</h3>
+<p>Javascript, being all formal:</p>
+<pre><code class="language-javascript"><span class="hljs-keyword">function</span> <span class="hljs-title function_">hello</span>(<span class="hljs-params">name</span>){
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">`hello <span class="hljs-subst">${name}</span>`</span>)
+}
+<span class="hljs-title function_">hello</span>(<span class="hljs-string">&quot;world&quot;</span>)
+</code></pre>
+<p>Jisp, at a casual Friday:</p>
+<pre><code class="language-clojure">(<span class="hljs-keyword">def</span> <span class="hljs-title">hello</span> name
+  (<span class="hljs-name">console.log</span> (<span class="hljs-name"><span class="hljs-built_in">+</span></span> <span class="hljs-string">&quot;hello &quot;</span> name)))
+  
+(<span class="hljs-name">hello</span> <span class="hljs-string">&quot;world&quot;</span>)  
+</code></pre>
+<p>No ‘function’ keyword, because who has time for that?</p>
+<h3>Conditionals: Making Decisions, Lisp Style</h3>
+<p>Javascript, the decision maker:</p>
+<pre><code class="language-javascript"><span class="hljs-keyword">if</span> (a === <span class="hljs-number">1</span>) {
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">&quot;a is 1&quot;</span>)
+} <span class="hljs-keyword">else</span> {
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">&quot;a is not 1&quot;</span>)
+}
+</code></pre>
+<p>Jisp, the cool uncle:</p>
+<pre><code class="language-clojure">(<span class="hljs-name"><span class="hljs-built_in">if</span></span> (<span class="hljs-name">===</span> a <span class="hljs-number">1</span>)
+  (<span class="hljs-name">console.log</span> <span class="hljs-string">&quot;a is 1&quot;</span>)
+  (<span class="hljs-name">console.log</span> <span class="hljs-string">&quot;a is not 1&quot;</span>))
+</code></pre>
+<p>A bit more symmetrical, don't you think?</p>
+<h3>Server Code: Because We’re Serious Developers</h3>
+<p>Javascript, the old reliable:</p>
+<pre><code class="language-javascript"><span class="hljs-keyword">var</span> express = <span class="hljs-built_in">require</span>(<span class="hljs-string">&quot;express&quot;</span>);
+app = <span class="hljs-title function_">express</span>();
+app.<span class="hljs-title function_">listen</span>(<span class="hljs-number">8080</span>);
+</code></pre>
+<p>Jisp, the hipster:</p>
+<pre><code class="language-clojure">(<span class="hljs-name"><span class="hljs-built_in">=</span></span> express (<span class="hljs-name">require</span> <span class="hljs-string">&quot;express&quot;</span>)
+   app (<span class="hljs-name">express</span>))
+   
+(<span class="hljs-name">app.listen</span> <span class="hljs-number">8080</span>)
+</code></pre>
+<p>Yes, Jisp can do server stuff too. Take that, Javascript.</p>
+<p>And there you have it, a crash course in Jisp, served with a side of sarcasm. Enjoy the parentheses, my friends, and may your code be ever quirky.</p>
+<div class="ref"><a href="#table-of-contents">back to contents</a><a href="https://replit.com/@ilyaovdin/jisp-gems">fork me on Replit</a></div><h2>HTML</h2>
+<p>Embarking on the web development adventure, I've found a trusty companion in Jisp, turning the chore of code into something far more natural. Picture this: we've got every HTML tag at our disposal, transformed into handy functions for on-the-fly browser-side execution.</p>
+<pre><code class="language-javascript"><span class="hljs-keyword">const</span> <span class="hljs-title function_">div</span> = (<span class="hljs-params">...children</span>) =&gt; {
+  <span class="hljs-keyword">const</span> result = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">createElement</span>(<span class="hljs-string">&quot;div&quot;</span>)
+  result.<span class="hljs-title function_">append</span>(...children)
+  <span class="hljs-keyword">return</span> result;
+}
+</code></pre>
+<p>This magic trick turns the intertwining of HTML and code into a seamless dance in Jisp.</p>
+<p>Now, for my JSX comrades, your world might be filled with this:</p>
+<pre><code class="language-jsx">&lt;div&gt;
+  {items.<span class="hljs-property">length</span> === <span class="hljs-number">0</span> ? (
+    <span class="hljs-string">&quot;nothing to see here&quot;</span>
+  ) : (
+    <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">ul</span>&gt;</span>
+      {items.map(item =&gt; 
+         <span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span>{item.text}<span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>)}
+    <span class="hljs-tag">&lt;/<span class="hljs-name">ul</span>&gt;</span></span>
+  )}
+&lt;/div&gt;
+</code></pre>
+<p>And hey, it works, but it's a bit like putting on a three-piece suit just to grab your morning coffee. Overkill much? Enter Jisp:</p>
+<pre><code class="language-clojure">(<span class="hljs-name">div</span> 
+ (<span class="hljs-name"><span class="hljs-built_in">if</span></span> (<span class="hljs-name">===</span> items.length <span class="hljs-number">0</span>)
+    <span class="hljs-string">&quot;nothing to see here&quot;</span>
+    (<span class="hljs-name">ul</span> 
+      (<span class="hljs-name"><span class="hljs-built_in">for</span></span> item items
+        (<span class="hljs-name">li</span> item.text))))
+</code></pre>
+<p>Bam! The extra baggage is gone, and what are we left with? Clean, crisp code, served up with a side of simplicity. So, say adios to syntax overload and hola to a smoother coding siesta with Jisp!</p>
+<div class="ref"><a href="#table-of-contents">back to contents</a><a href="https://replit.com/@ilyaovdin/jisp-gems">fork me on Replit</a></div><h2><code>prnv</code>: A Debugging Marvel</h2>
+<p>Ever found yourself knee-deep in code, scratching your head at some bizarre output, while reaching for your debugging lifeline, <code>console.log</code>?</p>
+<pre><code class="language-javascript"><span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">&quot;vname&quot;</span>, vname);
+</code></pre>
+<p>But, what if we could streamline this process to something even more straightforward, such as:</p>
+<pre><code class="language-clojure">(<span class="hljs-name">prnv</span> vname) 
+</code></pre>
+<p>Enter the realm of macros, the special forces of the coding world, operating at compile time. In simpler terms, they take your code, perform some backstage magic, and voila, you’ve got transformed code.</p>
+<p>Did you know? In the world of Jisp, your code gets to live its best life as arrays within arrays of JavaScript. For instance,</p>
+<pre><code class="language-clojure">(<span class="hljs-name">console.log</span> <span class="hljs-string">&quot;vname&quot;</span> vname)
+</code></pre>
+<p>transforms into:</p>
+<pre><code class="language-javascript">[<span class="hljs-string">&quot;console.log&quot;</span>, <span class="hljs-string">&quot;\&quot;vname\&quot;&quot;</span>, <span class="hljs-string">&quot;vname&quot;</span>]
+</code></pre>
+<p>With this array-nesting game strong, our Jisp macro flexes its muscles, taking an array and molding it into something new.</p>
+<pre><code class="language-javascript"><span class="hljs-keyword">function</span> <span class="hljs-title function_">prnv</span>(<span class="hljs-params">vname</span>) {
+  <span class="hljs-keyword">return</span> [<span class="hljs-string">&quot;console.log&quot;</span>, <span class="hljs-string">&#x27;&quot;&#x27;</span> + vname + <span class="hljs-string">&#x27;&quot;&#x27;</span>, vname];
+}
+</code></pre>
+<p>But in Jisp, it's all about style:</p>
+<pre><code class="language-clojure">(<span class="hljs-name">mac</span> prnv vname
+  (<span class="hljs-name">Array</span> <span class="hljs-string">&quot;console.log&quot;</span> (<span class="hljs-name"><span class="hljs-built_in">+</span></span> &#x27;<span class="hljs-string">&quot;&#x27; vname &#x27;&quot;</span>&#x27;) vname))
+</code></pre>
+<p>Fancy a cleaner look? Embrace the template-style for your macro:</p>
+<pre><code class="language-clojure">(<span class="hljs-name">mac</span> prnv vname
+  `(<span class="hljs-name">console.log</span> <span class="hljs-punctuation">,</span>(<span class="hljs-name"><span class="hljs-built_in">+</span></span> &#x27;<span class="hljs-string">&quot;&#x27; vname &#x27;&quot;</span>&#x27;) <span class="hljs-punctuation">,</span>vname))
+</code></pre>
+<p>Note: This templating mojo works wonders for arrays of arrays in Jisp.</p>
+<p>For the JavaScript purists out there:</p>
+<pre><code class="language-javascript"><span class="hljs-keyword">function</span> <span class="hljs-title function_">prnv</span>(<span class="hljs-params">vname</span>) {
+  <span class="hljs-comment">// code is shown as a string</span>
+  <span class="hljs-comment">// for the sake of clarity.</span>
+  <span class="hljs-keyword">return</span> <span class="hljs-string">`console.log(&quot;<span class="hljs-subst">${vname}</span>&quot;, <span class="hljs-subst">${vname}</span>)`</span>; 
+}
+</code></pre>
+<p>And there you have it, a nifty macro to sprinkle some style and efficiency on your debugging adventures.</p>
+<div class="ref"><a href="#table-of-contents">back to contents</a><a href="https://replit.com/@ilyaovdin/jisp-gems">fork me on Replit</a></div><h2><code>on</code>: Jisp’s Answer to Event Handling (and Life’s Boredom)</h2>
+<p>Let’s talk about <code>on</code>, the macro in Jisp that has the power to turn event handling from a chore into... well, a slightly less annoying chore.</p>
+<p>Here’s how we party in jisp</p>
+<pre><code class="language-clojure">(<span class="hljs-name">div</span> 
+ (<span class="hljs-name">label</span> <span class="hljs-string">&quot;First Name&quot;</span>
+   (<span class="hljs-name">input</span>))
+ (<span class="hljs-name">on</span> (<span class="hljs-name">button</span> <span class="hljs-string">&quot;submit&quot;</span>) <span class="hljs-string">&quot;click&quot;</span>
+   (<span class="hljs-name">console.log</span> <span class="hljs-string">&quot;submit&quot;</span>)))
+</code></pre>
+<p>Look at that! It's like we've put the event listener on a diet. No more bloated code, just pure, unadulterated event handling bliss.</p>
+<p>Meanwhile, in the javascript jungle</p>
+<pre><code class="language-javascript"><span class="hljs-title function_">div</span>(
+  <span class="hljs-title function_">label</span>(<span class="hljs-string">&quot;First Name&quot;</span>, <span class="hljs-title function_">input</span>()),
+  <span class="hljs-title function_">button</span>(<span class="hljs-string">&quot;submit&quot;</span>).<span class="hljs-title function_">addEventListener</span>(<span class="hljs-string">&quot;click&quot;</span>, <span class="hljs-keyword">function</span>(<span class="hljs-params">event</span>) {
+    <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">&quot;submit&quot;</span>)
+  })
+)
+</code></pre>
+<p>Here we are, drowning in a sea of parentheses and callbacks. It's like JavaScript wants us to suffer.</p>
+<p>Oh, did I mention? <code>addEventListener</code> has the social skills of a rock. It just does its thing and returns <code>undefined</code>. Thanks a lot, buddy. We still need to render the button, you know!</p>
+<pre><code class="language-javascript"><span class="hljs-keyword">function</span> <span class="hljs-title function_">on</span>(<span class="hljs-params">button, event, callback</span>) {
+  button.<span class="hljs-title function_">addEventListener</span>(event, callback)
+  <span class="hljs-keyword">return</span> button;
+}
+
+<span class="hljs-title function_">div</span>(
+  <span class="hljs-title function_">label</span>(<span class="hljs-string">&quot;First Name&quot;</span>, <span class="hljs-title function_">input</span>()),
+  <span class="hljs-title function_">on</span>(<span class="hljs-title function_">button</span>(<span class="hljs-string">&quot;submit&quot;</span>), <span class="hljs-string">&quot;click&quot;</span>, <span class="hljs-keyword">function</span>(<span class="hljs-params">event</span>) {
+    <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">&quot;submit&quot;</span>)
+  }))
+</code></pre>
+<p>The Jisp Wizardry to the Rescue</p>
+<pre><code class="language-clojure">(<span class="hljs-keyword">def</span> <span class="hljs-title">_on</span> button event callback
+  (<span class="hljs-name"><span class="hljs-built_in">do</span></span> 
+    (<span class="hljs-name">button.addEventListener</span> event callback)
+    (<span class="hljs-name">return</span> button)))
+
+(<span class="hljs-name">mac</span> on button event body
+  `(<span class="hljs-name">_on</span> <span class="hljs-punctuation">,</span>button <span class="hljs-punctuation">,</span>event (<span class="hljs-name"><span class="hljs-built_in">fn</span></span> event <span class="hljs-punctuation">,</span>body)))
+</code></pre>
+<p>And just like that, we've transformed a tedious task into a one-liner masterpiece. The <code>on</code> macro: because life’s too short for boring code.</p>
+<p>In the magical world of Jisp, event handling is not a necessary evil; it’s an art form. And with the <code>on</code> macro, we’ve just painted our masterpiece. Take that, JavaScript.</p>
+<div class="ref"><a href="#table-of-contents">back to contents</a><a href="https://replit.com/@ilyaovdin/jisp-gems">fork me on Replit</a></div><h2><code>bind</code>: Tying the Knot, the Lisp Way</h2>
+<p>Let’s talk about <code>bind</code>, the macro that binds an input element tighter to a variable than a cat to your favorite armchair. Here’s how you’d whisper sweet nothings to it in Jisp:</p>
+<pre><code class="language-clojure">(<span class="hljs-name"><span class="hljs-built_in">=</span></span> firsName <span class="hljs-string">&quot;&quot;</span>)
+(<span class="hljs-name">div</span> 
+ (<span class="hljs-name">label</span> <span class="hljs-string">&quot;First Name&quot;</span>
+   (<span class="hljs-name">bind</span> (<span class="hljs-name">input</span>) firstName))
+ (<span class="hljs-name">button</span> <span class="hljs-string">&quot;submit&quot;</span>))
+</code></pre>
+<p>Now, if we were to flirt with Javascript to get the same thing, it’d look something like this:</p>
+<pre><code class="language-javascript"><span class="hljs-keyword">let</span> firstName = <span class="hljs-string">&quot;&quot;</span>;
+<span class="hljs-title function_">div</span>(
+  <span class="hljs-title function_">label</span>(<span class="hljs-string">&quot;First Name&quot;</span>,
+    <span class="hljs-title function_">input</span>().<span class="hljs-title function_">addEventListener</span>(<span class="hljs-string">&quot;change&quot;</span>, <span class="hljs-keyword">function</span>(<span class="hljs-params">event</span>) {
+      firstName = event.<span class="hljs-property">target</span>.<span class="hljs-property">value</span>
+    })
+  ), 
+  <span class="hljs-title function_">button</span>(<span class="hljs-string">&quot;submit&quot;</span>)
+)
+</code></pre>
+<p>Ah, but wait—there’s a catch! The <code>addEventListener</code> is playing hard to get and doesn’t return the input. So, we play smarter.</p>
+<pre><code class="language-javascript"><span class="hljs-keyword">function</span> <span class="hljs-title function_">bind</span>(<span class="hljs-params">input</span>) {
+  <span class="hljs-comment">//set initial value</span>
+  input.<span class="hljs-property">value</span> = firstName; 
+  input.<span class="hljs-title function_">addEventListener</span>(<span class="hljs-string">&quot;change&quot;</span>, <span class="hljs-keyword">function</span>(<span class="hljs-params"></span>) {
+    firstName = input.<span class="hljs-property">value</span>;
+  })
+  <span class="hljs-keyword">return</span> input;
+}
+</code></pre>
+<p>But hold your horses—<code>firstName</code> is playing the field, hardcoded in there. We need to up our game and bring in the big guns: abstraction.</p>
+<pre><code class="language-javascript"><span class="hljs-keyword">function</span> <span class="hljs-title function_">bind</span>(<span class="hljs-params">input, getter, setter</span>) {
+  <span class="hljs-comment">//set initial value</span>
+  input.<span class="hljs-property">value</span> = <span class="hljs-title function_">getter</span>(); 
+  input.<span class="hljs-title function_">addEventListener</span>(<span class="hljs-string">&quot;change&quot;</span>, <span class="hljs-keyword">function</span>(<span class="hljs-params"></span>) {
+    <span class="hljs-title function_">setter</span>(input.<span class="hljs-property">value</span>)
+  })
+  <span class="hljs-keyword">return</span> input;
+}
+
+<span class="hljs-keyword">let</span> firstName = <span class="hljs-string">&quot;&quot;</span>;
+<span class="hljs-title function_">div</span>(
+  <span class="hljs-title function_">label</span>(<span class="hljs-string">&quot;First Name&quot;</span>,
+    <span class="hljs-title function_">bind</span>(<span class="hljs-title function_">input</span>(), <span class="hljs-function">() =&gt;</span> firstName, <span class="hljs-function">(<span class="hljs-params">value</span>) =&gt;</span> { firstName = value})
+  ), 
+  <span class="hljs-title function_">button</span>(<span class="hljs-string">&quot;submit&quot;</span>)
+)
+</code></pre>
+<p>There we go, smooth as butter.</p>
+<p>Jisp: the heartbreaker</p>
+<pre><code class="language-clojure">(<span class="hljs-keyword">def</span> <span class="hljs-title">_bind</span> input getter setter
+  (<span class="hljs-name"><span class="hljs-built_in">do</span></span>
+   (<span class="hljs-name"><span class="hljs-built_in">=</span></span> input (<span class="hljs-name">getter</span>))
+   (<span class="hljs-name">input.addEventListener</span> <span class="hljs-string">&quot;change&quot;</span>
+     (<span class="hljs-name"><span class="hljs-built_in">fn</span></span> event (<span class="hljs-name">setter</span> input.value)))
+   (<span class="hljs-name">return</span> input)))
+
+(<span class="hljs-name">mac</span> bind input variable
+  `(<span class="hljs-name">_bind</span> <span class="hljs-punctuation">,</span>input 
+    (<span class="hljs-name"><span class="hljs-built_in">fn</span></span> <span class="hljs-punctuation">,</span>variable) 
+    (<span class="hljs-name"><span class="hljs-built_in">fn</span></span> value (<span class="hljs-name"><span class="hljs-built_in">=</span></span> <span class="hljs-punctuation">,</span>variable value))))
+
+(<span class="hljs-name"><span class="hljs-built_in">=</span></span> firsName <span class="hljs-string">&quot;&quot;</span>)
+(<span class="hljs-name">div</span> 
+ (<span class="hljs-name">label</span> <span class="hljs-string">&quot;First Name&quot;</span>
+   (<span class="hljs-name">bind</span> (<span class="hljs-name">input</span>) firstName))
+ (<span class="hljs-name">button</span> <span class="hljs-string">&quot;submit&quot;</span>))
+</code></pre>
+<p>Jisp just waltzes in, all suave and sophisticated, and does it in half the time. And just like that, <code>input</code> and <code>variable</code> are bound together in holy matrimony. Cheers to that!</p>
+<div class="ref"><a href="#table-of-contents">back to contents</a><a href="https://replit.com/@ilyaovdin/jisp-gems">fork me on Replit</a></div><h2><code>tap</code>: The Unsung Hero of Inline Magic</h2>
+<p>So, you've noticed a bit of a recurring theme with on and bind, right? These two macros have a quirky habit; they love to work inline, but they also love to hog the spotlight and leave you hanging without returning the DOM element they've been flirting with. Enter tap, our macro knight in shining parentheses, ready to abstract all that mess away and keep the inline party going.</p>
+<p>How <code>tap</code> wants to tango:</p>
+<pre><code class="language-clojure">(<span class="hljs-name"><span class="hljs-built_in">=</span></span> firstName <span class="hljs-string">&quot;&quot;</span>)
+(<span class="hljs-name">div</span> 
+  (<span class="hljs-name">div</span> 
+    (<span class="hljs-name">label</span> <span class="hljs-string">&quot;First Name&quot;</span>)
+    (<span class="hljs-name">tap</span> (<span class="hljs-name">input</span>)
+      (<span class="hljs-name"><span class="hljs-built_in">=</span></span> it.value firstName)
+      (<span class="hljs-name">it.addEventListener</span> <span class="hljs-string">&quot;change&quot;</span>
+        (<span class="hljs-name"><span class="hljs-built_in">fn</span></span> event
+          (<span class="hljs-name"><span class="hljs-built_in">=</span></span> firstName it.value))))) 
+  (<span class="hljs-name">div</span> 
+    (<span class="hljs-name">tap</span> (<span class="hljs-name">button</span> <span class="hljs-string">&quot;submit&quot;</span>) 
+      (<span class="hljs-name">it.addEventListener</span> <span class="hljs-string">&quot;click&quot;</span>
+        (<span class="hljs-name"><span class="hljs-built_in">fn</span></span> (<span class="hljs-name">console.log</span> <span class="hljs-string">&quot;do submit&quot;</span>))))))
+</code></pre>
+<p>Look at that! <code>tap</code> just waltzed in, did its thing, and left, all while returning the DOM element. Smooth.</p>
+<p>If we were to translate this gracefulness to JavaScript, it’d look a bit like this:</p>
+<pre><code class="language-javascript"><span class="hljs-keyword">function</span> <span class="hljs-title function_">tap</span>(<span class="hljs-params">element, callback</span>) {
+  <span class="hljs-title function_">callback</span>(element);
+  <span class="hljs-keyword">return</span> element
+}
+</code></pre>
+<p>Elegant, isn't it? It's like JavaScript finally learned how to dance.</p>
+<p>But we’re not here to dance with JavaScript, we’re here for Jisp. And in Jisp, <code>tap</code> gets even smoother:</p>
+<pre><code class="language-clojure">(<span class="hljs-keyword">def</span> <span class="hljs-title">_tap</span> element callback
+  (<span class="hljs-name"><span class="hljs-built_in">do</span></span> (<span class="hljs-name">callback</span> element)
+    element)) 
+    
+(<span class="hljs-name">mac</span> tap element ...body
+  `(<span class="hljs-name">_tap</span> <span class="hljs-punctuation">,</span>element 
+    (<span class="hljs-name"><span class="hljs-built_in">fn</span></span> it 
+      (<span class="hljs-name"><span class="hljs-built_in">do</span></span> <span class="hljs-punctuation">,</span>...body))))
+</code></pre>
+<p>Notice that? <code>...body</code> means <code>tap</code> can take a whole dance troupe of expressions. And when you've got multiple moves to bust out in sequence, just wrap them up with <code>do</code>.</p>
+<p>So there you have it, <code>tap</code> in all its glory, turning complicated dance routines into a graceful ballet of code. Bravo!</p>
+<div class="ref"><a href="#table-of-contents">back to contents</a><a href="https://replit.com/@ilyaovdin/jisp-gems">fork me on Replit</a></div><h2><code>once</code>: Because Patience is So Last Century</h2>
+<p>Who has time to wait for conditions to be met? Not us, that's for sure. Here's what we want to do:</p>
+<pre><code class="language-clojure">(<span class="hljs-name">once</span> (<span class="hljs-name">===</span> document.readyState <span class="hljs-string">&quot;complete&quot;</span>) 
+  (<span class="hljs-name">console.log</span> <span class="hljs-string">&quot;now we can render html&quot;</span>))
+</code></pre>
+<p>You know, just casually checking if the document is ready and then BAM, &quot;Let's paint the town red... or at least this HTML page!&quot;</p>
+<p>But how do we get there? Well, Javascript likes to play hard to get:</p>
+<pre><code class="language-javascript">interval = <span class="hljs-built_in">setInterval</span>(<span class="hljs-keyword">function</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-keyword">if</span> (<span class="hljs-variable language_">document</span>.<span class="hljs-property">readyState</span> === <span class="hljs-string">&quot;complete&quot;</span>) {
+    <span class="hljs-built_in">clearInterval</span>(interval)
+    <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">&quot;now we can render html&quot;</span>)
+  }
+}, <span class="hljs-number">10</span>)
+</code></pre>
+<p>It's like watching paint dry, but with more code.</p>
+<p>But wait, we’re not cavemen! We can make a function:</p>
+<pre><code class="language-javascript"><span class="hljs-keyword">function</span> <span class="hljs-title function_">once</span>(<span class="hljs-params">condition, body</span>) {
+  <span class="hljs-keyword">const</span> interval = <span class="hljs-built_in">setInterval</span>(<span class="hljs-keyword">function</span>(<span class="hljs-params"></span>) {
+    <span class="hljs-keyword">if</span> (!!<span class="hljs-title function_">condition</span>()) {
+      <span class="hljs-built_in">clearInterval</span>(interval)
+      <span class="hljs-title function_">body</span>()
+    }
+  }, <span class="hljs-number">10</span>)
+}
+
+<span class="hljs-title function_">once</span>(<span class="hljs-function">() =&gt;</span> (<span class="hljs-variable language_">document</span>.<span class="hljs-property">readyState</span> === <span class="hljs-string">&quot;complete&quot;</span>), 
+     <span class="hljs-function">() =&gt;</span> { <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">&quot;now we can render html&quot;</span>) })
+</code></pre>
+<p>&quot;Hey document, you ready yet? How about now? Now?&quot;</p>
+<p>But we're Jisp users, we live life on the edge:</p>
+<pre><code class="language-clojure">(<span class="hljs-keyword">def</span> <span class="hljs-title">_once</span> condition body
+  (<span class="hljs-name"><span class="hljs-built_in">do</span></span>
+    (<span class="hljs-name"><span class="hljs-built_in">=</span></span> interval (<span class="hljs-name">setInterval</span>
+                  (<span class="hljs-name"><span class="hljs-built_in">fn</span></span> 
+                    (<span class="hljs-name"><span class="hljs-built_in">if</span></span> (<span class="hljs-name">is</span> (<span class="hljs-name">condition</span>))
+                      (<span class="hljs-name"><span class="hljs-built_in">do</span></span> 
+                        (<span class="hljs-name">clearInterval</span> interval)
+                        (<span class="hljs-name">body</span>)))) <span class="hljs-number">10</span>)))) 
+(<span class="hljs-name">mac</span> once condition body
+ `(<span class="hljs-name">_once</span> (<span class="hljs-name"><span class="hljs-built_in">fn</span></span> <span class="hljs-punctuation">,</span>condition) (<span class="hljs-name"><span class="hljs-built_in">fn</span></span> <span class="hljs-punctuation">,</span>body)))
+
+(<span class="hljs-name">once</span> (<span class="hljs-name">===</span> document.readyState <span class="hljs-string">&quot;complete&quot;</span>) 
+  (<span class="hljs-name">console.log</span> <span class="hljs-string">&quot;now we can render html&quot;</span>))
+</code></pre>
+<p>Bam! Who knew waiting for conditions could be so cool? Now go, render that HTML like the cool developer you are!</p>
+<div class="ref"><a href="#table-of-contents">back to contents</a><a href="https://replit.com/@ilyaovdin/jisp-gems">fork me on Replit</a></div><h2><code>defncall</code>: Define, Call, and Keep it Snappy!</h2>
+<p>Picture this: You're in the zone, writing code at the speed of light, and then BAM! You need to define a function and call it right there and then. In the regular world, you'd have to stop, define the function elsewhere, and then call it. But not in Jisp, oh no. Jisp has your back.</p>
+<pre><code class="language-clojure">(<span class="hljs-name">div</span>
+  (<span class="hljs-name">defncall</span> badge <span class="hljs-string">&quot;Email&quot;</span> user.emailVerified
+    (<span class="hljs-name">span</span>
+      (<span class="hljs-name"><span class="hljs-built_in">if</span></span> #<span class="hljs-number">1</span> <span class="hljs-comment">; this a second argument user.emailVerified</span>
+        (<span class="hljs-name">iconCheck</span>)
+        (<span class="hljs-name">iconCross</span>)) 
+        #<span class="hljs-number">0</span>)) <span class="hljs-comment">; this a first argument </span>
+  (<span class="hljs-name">badge</span> <span class="hljs-string">&quot;Phone&quot;</span> user.phoneVerified)
+  (<span class="hljs-name">badge</span> <span class="hljs-string">&quot;Address&quot;</span> user.addressVerified)) 
+</code></pre>
+<p>Now, let’s peek under the hood and see how this baby is built:</p>
+<pre><code class="language-clojure">(<span class="hljs-name">mac</span> defncall name ...args body
+ `(<span class="hljs-name"><span class="hljs-built_in">do</span></span> 
+    (<span class="hljs-keyword">def</span> <span class="hljs-punctuation">,</span><span class="hljs-title">name</span> 
+       <span class="hljs-punctuation">,</span>body) 
+    (<span class="hljs-punctuation">,</span>name <span class="hljs-punctuation">,</span>...args)))
+</code></pre>
+<p><code>defncall</code> is like that friend who can do a backflip and land with a pizza in hand, ready to party. It keeps the momentum going, keeps your code tight, and makes sure you're not flipping back and forth between defining functions and calling them.</p>
+<p>Embrace the simplicity, enjoy the speed, and keep on coding!</p>
+<div class="ref"><a href="#table-of-contents">back to contents</a><a href="https://replit.com/@ilyaovdin/jisp-gems">fork me on Replit</a></div><h2><code>reactive</code>: Making Your UI Dance</h2>
+<p>When it comes to making things happen on your webpage, sometimes you think like a director of a play: &quot;When that button gets a tap, let the pop-up take a bow.&quot; It's straightforward, like this little Jisp number:</p>
+<pre><code class="language-clojure">(<span class="hljs-name">on</span> (<span class="hljs-name">button</span> <span class="hljs-string">&quot;show popup&quot;</span>) <span class="hljs-string">&quot;click&quot;</span>
+  (<span class="hljs-name">renderTo</span> <span class="hljs-string">&quot;#popup&quot;</span>
+    (<span class="hljs-name">div</span> <span class="hljs-string">&quot;Got you&quot;</span>)))
+</code></pre>
+<p>Neat, right? But occasionally, you encounter a scenario screaming for a bit of reactivity — especially when your page is showering you with renderTo calls like it's confetti at a parade. That's when you know it's time for reactive to step in.</p>
+<p>Imagine reactive like the smart lights in your home. They react to what's happening — a clap, a dance, or maybe your cat walking by. Here’s how you’d light it up in Jisp:</p>
+<pre><code class="language-clojure">(<span class="hljs-name">div</span>
+  (<span class="hljs-name">reactive</span> clickCount
+    (<span class="hljs-name">on</span> (<span class="hljs-name">button</span> (<span class="hljs-name"><span class="hljs-built_in">+</span></span> <span class="hljs-string">&quot;click count: &quot;</span> clickCount)) <span class="hljs-string">&quot;click&quot;</span>
+      (<span class="hljs-name">+=</span> clickCount <span class="hljs-number">1</span>))))
+</code></pre>
+<p>If we were to translate this into plain old JavaScript, you'd end up with something like this:</p>
+<pre><code class="language-javascript"><span class="hljs-title function_">div</span>(
+  <span class="hljs-title function_">reactive</span>(
+    <span class="hljs-comment">// It&#x27;s like checking your watch but for variable changes.</span>
+    <span class="hljs-function">() =&gt;</span> [clickCount],
+    <span class="hljs-comment">// Here&#x27;s where the new shiny element comes in.</span>
+    <span class="hljs-function">() =&gt;</span> <span class="hljs-title function_">on</span>(<span class="hljs-title function_">button</span>(<span class="hljs-string">`click count: <span class="hljs-subst">${clickCount}</span>`</span>), <span class="hljs-string">&quot;click&quot;</span>, 
+            <span class="hljs-function">(<span class="hljs-params">event</span>) =&gt;</span> {
+              clickCount += <span class="hljs-number">1</span>
+            })))
+</code></pre>
+<p>And here's the JavaScript reactive function, kind of like the engine under the hood:</p>
+<pre><code class="language-javascript"><span class="hljs-keyword">function</span> <span class="hljs-title function_">reactive</span>(<span class="hljs-params">props, render</span>) {
+  <span class="hljs-keyword">let</span> curProps = <span class="hljs-title function_">props</span>()
+  <span class="hljs-keyword">let</span> curNode = <span class="hljs-title function_">render</span>()
+  <span class="hljs-keyword">const</span> interval = <span class="hljs-built_in">setInterval</span>(
+    <span class="hljs-keyword">function</span>(<span class="hljs-params"></span>) {
+      <span class="hljs-keyword">const</span> newProps = <span class="hljs-title function_">props</span>()
+      <span class="hljs-keyword">const</span> hasChanged = newProps.<span class="hljs-title function_">some</span>(<span class="hljs-function">(<span class="hljs-params">prop, index</span>) =&gt;</span> prop !== curProps[index])
+      <span class="hljs-keyword">if</span> (!hasChanged){
+        <span class="hljs-keyword">return</span>
+      }
+      curProps = newProps;
+      <span class="hljs-keyword">const</span> newNode = <span class="hljs-title function_">render</span>()
+      curNode.<span class="hljs-property">parentNode</span>.<span class="hljs-title function_">insertBefore</span>(newNode, curNode);
+      curNode.<span class="hljs-property">parentNode</span>.<span class="hljs-title function_">removeChild</span>(curNode)
+      curNode = newNode
+    }, <span class="hljs-number">10</span>);
+  <span class="hljs-keyword">return</span> curNode
+}
+</code></pre>
+<p>But wait, it's not all roses yet. We've got a couple of wrinkles to iron out:</p>
+<ul>
+<li>We need to be smart about comparing our variables' contents, not just glancing at them (think JSON.stringify).</li>
+<li>Our interval should know when to take a break — like when the node leaves the document (a.k.a., it's garbage collection time).</li>
+<li>And it wouldn't hurt to put a safety net for those times when props() throws a tantrum.
+We'll keep it light and skip those details for now. Let's just say we've got <code>_reactive</code> all jazzed up in Jisp, which should make sense to you by now.</li>
+</ul>
+<p>Ready for the grand finale? Here's the <code>reactive</code> macro in Jisp, pulling all the strings backstage:</p>
+<pre><code class="language-clojure">(<span class="hljs-name">mac</span> reactive ...props body
+  `(<span class="hljs-name">_reactive</span> 
+     (<span class="hljs-name"><span class="hljs-built_in">fn</span></span> (<span class="hljs-name"><span class="hljs-built_in">list</span></span> <span class="hljs-punctuation">,</span>...props))
+     (<span class="hljs-name"><span class="hljs-built_in">fn</span></span> <span class="hljs-punctuation">,</span>body)))
+</code></pre>
+<p>And that, my friends, is how you make your UI respond like it's part of an improv flash mob. Quick, responsive, and always on cue!</p>
+<div class="ref"><a href="#table-of-contents">back to contents</a><a href="https://replit.com/@ilyaovdin/jisp-gems">fork me on Replit</a></div><h2><code>part</code>: Juggling Code Like a Circus Act</h2>
+<p>So, what have we cooked up so far in this chaotic kitchen of code?</p>
+<pre><code class="language-clojure">(<span class="hljs-name">once</span> (<span class="hljs-name">is</span> document.readyState <span class="hljs-string">&quot;complete&quot;</span>)
+  (<span class="hljs-name"><span class="hljs-built_in">=</span></span> firstName <span class="hljs-string">&quot;&quot;</span>)
+  (<span class="hljs-name">document.body.appendChild</span>
+    (<span class="hljs-name">div</span> 
+     (<span class="hljs-name">label</span> <span class="hljs-string">&quot;First name&quot;</span>
+       (<span class="hljs-name">bind</span> (<span class="hljs-name">input</span>) firstName))
+     (<span class="hljs-name">on</span> (<span class="hljs-name">button</span> <span class="hljs-string">&quot;Save&quot;</span>) <span class="hljs-string">&quot;click&quot;</span>
+       (<span class="hljs-name">prnv</span> firstName))))) 
+
+</code></pre>
+<p>Look at that beauty! It's like watching a cat trying to type, but somehow it works.</p>
+<p>Now, what's the next item on the agenda? Ah yes, saving the first name to a database or...something. You know, the usual shenanigans.</p>
+<pre><code class="language-clojure">(<span class="hljs-name"><span class="hljs-built_in">=</span></span> express (<span class="hljs-name">require</span> <span class="hljs-string">&quot;express&quot;</span>)
+   app (<span class="hljs-name">express</span>))
+   
+(<span class="hljs-name">app.listen</span> <span class="hljs-number">8080</span>)
+</code></pre>
+<p>And there we have it, a web server that's probably questioning its life choices right about now.</p>
+<p>But wait, there’s more! I know this is going to sound as crazy as a cat on a skateboard, but I want to mix client and server code in the same file. Yeah, you heard that right.</p>
+<pre><code class="language-clojure"><span class="hljs-comment">; by default this should go to index.js for browser</span>
+(<span class="hljs-name"><span class="hljs-built_in">=</span></span> firstName <span class="hljs-string">&quot;&quot;</span>)
+(<span class="hljs-name">div</span> 
+ (<span class="hljs-name">label</span> <span class="hljs-string">&quot;First name&quot;</span>
+   (<span class="hljs-name">bind</span> (<span class="hljs-name">input</span>) firstName))
+ (<span class="hljs-name">on</span> (<span class="hljs-name">button</span> <span class="hljs-string">&quot;Save&quot;</span>) <span class="hljs-string">&quot;click&quot;</span>
+   (<span class="hljs-name">prnv</span> firstName)))
+
+<span class="hljs-comment">; and now, for my next trick, </span>
+<span class="hljs-comment">; the following content will compile to server.js</span>
+(<span class="hljs-name">part</span> <span class="hljs-string">&quot;server.js&quot;</span>
+  (<span class="hljs-name"><span class="hljs-built_in">=</span></span> express (<span class="hljs-name">require</span> <span class="hljs-string">&quot;express&quot;</span>)
+     app (<span class="hljs-name">express</span>))
+     
+  (<span class="hljs-name">app.listen</span> <span class="hljs-number">8080</span>))
+</code></pre>
+<p>Now, before you throw tomatoes at me, hear me out. This circus act couldn’t be done with a macro. We need to mess with Jisp’s compilation procedure like a kid in a candy store.</p>
+<pre><code class="language-clojure">(<span class="hljs-name"><span class="hljs-built_in">=</span></span> parts (:)
+   defaultPart <span class="hljs-string">&quot;index.js&quot;</span>
+   parts[defaultPart] (<span class="hljs-name">Array</span>))
+   
+(<span class="hljs-keyword">def</span> <span class="hljs-title">extractParts</span> expr
+  (<span class="hljs-name"><span class="hljs-built_in">do</span></span>
+    (<span class="hljs-name"><span class="hljs-built_in">if</span></span> (<span class="hljs-name"><span class="hljs-built_in">not</span></span> (<span class="hljs-name">Array.isArray</span> expr))
+      return)
+    (<span class="hljs-name"><span class="hljs-built_in">if</span></span> (<span class="hljs-name">===</span> expr[<span class="hljs-number">0</span>] <span class="hljs-string">&quot;part&quot;</span>)
+      (<span class="hljs-name"><span class="hljs-built_in">do</span></span>
+        (<span class="hljs-name"><span class="hljs-built_in">=</span></span> partName <span class="hljs-punctuation">,</span>expr[<span class="hljs-number">1</span>]
+          parts[partName] (<span class="hljs-name"><span class="hljs-built_in">or</span></span> parts[partName] (<span class="hljs-name">Array</span>)))
+        <span class="hljs-comment">; shove it into parts like a clown ca</span>
+        (<span class="hljs-name">parts</span>[partName].push ...(<span class="hljs-name">expr.slice</span> <span class="hljs-number">2</span>)) 
+        <span class="hljs-comment">; yeet it from the default part</span>
+        (<span class="hljs-name">expr.splice</span> <span class="hljs-number">0</span> expr.length)
+        <span class="hljs-comment">; and on to the next one</span>
+        (<span class="hljs-name">expr.forEach</span> extractFiles)))))
+    
+(<span class="hljs-name">extractParts</span> parsed)
+
+</code></pre>
+<p>And just like that, we’re compiling like madmen. Client code, server code, it’s all here in one chaotic, but strangely satisfying, mess. Welcome to the circus, my friends.</p>
+<div class="ref"><a href="#table-of-contents">back to contents</a><a href="https://replit.com/@ilyaovdin/jisp-gems">fork me on Replit</a></div><h2><code>defs</code>: Bridging the Server-Client Chasm</h2>
+<p>Ever felt like the back-and-forth between client and server is a bit, well, tedious? Every time you need something from the server, it's the same old song and dance: Create an API endpoint on the backend, call it from the frontend. Rinse and repeat. But what if we could cut the middleman and just... talk directly? Enter <code>defs</code>, where we write a function in the frontend, and its body gets executed in the backend, no questions asked.</p>
+<pre><code class="language-clojure">(<span class="hljs-name">defs</span> save firstName
+  (<span class="hljs-name"><span class="hljs-built_in">=</span></span> db[<span class="hljs-string">&quot;firstName&quot;</span>] firstName))
+    
+(<span class="hljs-name"><span class="hljs-built_in">=</span></span> firsName <span class="hljs-string">&quot;&quot;</span>)
+(<span class="hljs-name">div</span> 
+ (<span class="hljs-name">label</span> <span class="hljs-string">&quot;First Name&quot;</span>
+   (<span class="hljs-name">bind</span> (<span class="hljs-name">input</span>) firstName))
+ (<span class="hljs-name">on</span> (<span class="hljs-name">button</span> <span class="hljs-string">&quot;submit&quot;</span>) <span class="hljs-string">&quot;click&quot;</span>
+   (<span class="hljs-name">save</span> firstName))
+   
+</code></pre>
+<h3>The Client Side: A Javascript Ballet</h3>
+<p>Here's how this might play out in the browser's javascript:</p>
+<pre><code class="language-javascript"><span class="hljs-keyword">let</span> firstName = <span class="hljs-string">&quot;&quot;</span>;
+<span class="hljs-title function_">div</span>(
+  <span class="hljs-title function_">label</span>(<span class="hljs-string">&quot;First Name&quot;</span>,
+    <span class="hljs-title function_">bind</span>(<span class="hljs-title function_">input</span>(), 
+         <span class="hljs-comment">// getter</span>
+         <span class="hljs-function">() =&gt;</span> firstName,
+         <span class="hljs-comment">// setter</span>
+         <span class="hljs-function">(<span class="hljs-params">value</span>) =&gt;</span> { firstName = value})
+  ), 
+  <span class="hljs-title function_">on</span>(<span class="hljs-title function_">button</span>(<span class="hljs-string">&quot;submit&quot;</span>), <span class="hljs-string">&quot;click&quot;</span>, <span class="hljs-keyword">function</span>(<span class="hljs-params">event</span>) {
+    <span class="hljs-title function_">save</span>(firstName);
+  }))
+
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">save</span>(<span class="hljs-params">firstName</span>) {
+    axios.<span class="hljs-title function_">post</span>(<span class="hljs-string">&quot;/api/save&quot;</span>, { firstName })
+}
+</code></pre>
+<p>Now, back to our <code>defs</code> macro. If it's dealing with a single argument, it's relatively straightforward:</p>
+<pre><code class="language-clojure">(<span class="hljs-name">mac</span> defs name arg body
+ `(<span class="hljs-keyword">def</span> <span class="hljs-punctuation">,</span><span class="hljs-title">name</span> <span class="hljs-punctuation">,</span>arg
+      <span class="hljs-comment">; With ``,name we are grabbing the actual value of &#x27;name&#x27;, </span>
+      <span class="hljs-comment">; which is &#x27;save&#x27; in this case. </span>
+      <span class="hljs-comment">; By wrapping it with double quotes, we transform &#x27;save&#x27; </span>
+      <span class="hljs-comment">; into a string, resulting in &quot;\&quot;save\&quot;&quot;.</span>
+      (<span class="hljs-name">axios.post</span> (<span class="hljs-name"><span class="hljs-built_in">+</span></span> <span class="hljs-string">&quot;/api/&quot;</span> ``<span class="hljs-punctuation">,</span>name) 
+        (: <span class="hljs-punctuation">,</span>arg <span class="hljs-punctuation">,</span>arg))))
+</code></pre>
+<p>And hey, you might be wondering, &quot;Where’s the <code>body</code> in all this?&quot; Well, we left it out on purpose! It’s meant for the server side, not here. We’re not running a charity for code lines; they’ve got to be in the right place to party!</p>
+<p>But life's never that simple, is it? What if we want to pass multiple arguments? Well, that's where things get spicy.</p>
+<pre><code class="language-clojure">(<span class="hljs-name">mac</span> defs name ...args body
+ `(<span class="hljs-keyword">def</span> <span class="hljs-punctuation">,</span><span class="hljs-title">name</span> <span class="hljs-punctuation">,</span>...args
+      (<span class="hljs-name">axios.post</span> (<span class="hljs-name"><span class="hljs-built_in">+</span></span> <span class="hljs-string">&quot;/api/&quot;</span> ``<span class="hljs-punctuation">,</span>name) 
+        (: <span class="hljs-punctuation">,</span>...(<span class="hljs-name"><span class="hljs-built_in">for</span></span> arg args
+                  `(<span class="hljs-punctuation">,</span>arg <span class="hljs-punctuation">,</span>arg)))))))
+</code></pre>
+<p>This little gem will transform into:</p>
+<pre><code class="language-clojure">(<span class="hljs-keyword">def</span> <span class="hljs-title">save</span> firstName lastName
+   (<span class="hljs-name">axios.post</span> (<span class="hljs-name"><span class="hljs-built_in">+</span></span> <span class="hljs-string">&quot;/api&quot;</span> <span class="hljs-string">&quot;save&quot;</span>))
+     <span class="hljs-comment">; Alright, we need to kick out these parentheses, </span>
+     <span class="hljs-comment">; they&#x27;re ruining the party. </span>
+     <span class="hljs-comment">; We&#x27;re building an object here, </span>
+     <span class="hljs-comment">; not hosting a reunion for brackets!</span>
+     (: (<span class="hljs-name">firstName</span> firstName) 
+        (<span class="hljs-name">lastName</span> lastName)))
+</code></pre>
+<p>We're going to flatten this array of object arguments:</p>
+<pre><code class="language-clojure">(<span class="hljs-name">mac</span> defs name ...args body
+  `(<span class="hljs-keyword">def</span> <span class="hljs-punctuation">,</span><span class="hljs-title">name</span> <span class="hljs-punctuation">,</span>...args
+    (<span class="hljs-name">axios.post</span> (<span class="hljs-name"><span class="hljs-built_in">+</span></span> <span class="hljs-string">&quot;/api/&quot;</span> ``<span class="hljs-punctuation">,</span>name) 
+      <span class="hljs-punctuation">,</span>(<span class="hljs-name">args.reduce</span> 
+         (<span class="hljs-name"><span class="hljs-built_in">fn</span></span> memo arg
+           (<span class="hljs-name">memo.concat</span> `(<span class="hljs-punctuation">,</span>arg <span class="hljs-punctuation">,</span>arg)))
+         (<span class="hljs-name">Array</span> <span class="hljs-string">&quot;:&quot;</span>)))))
+</code></pre>
+<h3>The Server Side: Javascript in a Suit</h3>
+<p>Here's the traditional way to handle it in server-side javascript:</p>
+<pre><code class="language-javascript">app.<span class="hljs-title function_">post</span>(<span class="hljs-string">&quot;/save&quot;</span>, <span class="hljs-keyword">async</span> (req, res) =&gt; {
+  <span class="hljs-comment">// auth checking is out of the scope for brievety</span>
+  <span class="hljs-keyword">const</span> { firstName } = req.<span class="hljs-property">body</span>;
+  db[<span class="hljs-string">&quot;firstName&quot;</span>] = firstName
+  res.<span class="hljs-title function_">send</span>({<span class="hljs-attr">value</span>: <span class="hljs-string">&#x27;ok&#x27;</span>})
+})
+</code></pre>
+<p>But we're all about abstraction here. So let's make it fancy:</p>
+<pre><code class="language-javascript"><span class="hljs-comment">// server</span>
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">defs</span>(<span class="hljs-params">name, getParams, doBody</span>){
+  app.<span class="hljs-title function_">post</span>(<span class="hljs-string">`/api/<span class="hljs-subst">${name}</span>`</span>, <span class="hljs-function">(<span class="hljs-params">req, res</span>) =&gt;</span> {
+    <span class="hljs-keyword">const</span> args = <span class="hljs-title function_">getParams</span>(req.<span class="hljs-property">body</span>);
+    <span class="hljs-title function_">doBody</span>(...args)
+    res.<span class="hljs-title function_">send</span>({<span class="hljs-attr">value</span>: <span class="hljs-string">&quot;ok&quot;</span>})
+  })
+}
+<span class="hljs-title function_">defs</span>(<span class="hljs-string">&quot;save&quot;</span>, 
+     <span class="hljs-function">(<span class="hljs-params">reqBody</span>) =&gt;</span> [reqBody.<span class="hljs-property">firstName</span>], 
+     <span class="hljs-function">(<span class="hljs-params">firstName</span>) =&gt;</span> {
+       db[<span class="hljs-string">&quot;firstName&quot;</span>] = firstName
+     })
+</code></pre>
+<p>And now, for the grand finale, the macro for the server side:</p>
+<pre><code class="language-clojure">(<span class="hljs-keyword">def</span> <span class="hljs-title">_defs</span> name getParams doBody
+  (<span class="hljs-name">app.post</span> (<span class="hljs-name"><span class="hljs-built_in">+</span></span> <span class="hljs-string">&quot;/api/&quot;</span> name)
+    (<span class="hljs-name"><span class="hljs-built_in">fn</span></span> req res 
+      (<span class="hljs-name"><span class="hljs-built_in">do</span></span> 
+        (<span class="hljs-name">doBody</span> ...(<span class="hljs-name">getParams</span>))
+        (<span class="hljs-name">res.send</span> (<span class="hljs-name">value:</span> <span class="hljs-string">&quot;ok&quot;</span>))))))
+          
+(<span class="hljs-name">mac</span> defs name ...args body
+   `(<span class="hljs-name">_defs</span> ``<span class="hljs-punctuation">,</span>name 
+      (<span class="hljs-name"><span class="hljs-built_in">fn</span></span> params
+        (<span class="hljs-name">Array</span> <span class="hljs-punctuation">,</span>...(<span class="hljs-name"><span class="hljs-built_in">for</span></span> arg args 
+                      (<span class="hljs-name"><span class="hljs-built_in">+</span></span> <span class="hljs-string">&quot;params.&quot;</span> arg))))
+      (<span class="hljs-name"><span class="hljs-built_in">fn</span></span> <span class="hljs-punctuation">,</span>...args
+        <span class="hljs-punctuation">,</span>body)))
+</code></pre>
+<p>But why stop there? Leveraging our previously crafted <code>part</code> macro, let's amalgamate all of these functionalities into a single, glorious macro:</p>
+<pre><code class="language-clojure">(<span class="hljs-name">part</span> <span class="hljs-string">&quot;server.js&quot;</span>
+  (<span class="hljs-keyword">def</span> <span class="hljs-title">_defs</span> name getParams doBody
+    (<span class="hljs-name">app.post</span> (<span class="hljs-name"><span class="hljs-built_in">+</span></span> <span class="hljs-string">&quot;/api/&quot;</span> name)
+      (<span class="hljs-name"><span class="hljs-built_in">fn</span></span> req res 
+        (<span class="hljs-name"><span class="hljs-built_in">do</span></span> 
+          (<span class="hljs-name">doBody</span> ...(<span class="hljs-name">getParams</span> req.body))
+          (<span class="hljs-name">res.send</span> (<span class="hljs-name">value:</span> <span class="hljs-string">&quot;ok&quot;</span>)))))))
+
+(<span class="hljs-name">mac</span> defs name ...args body
+  `(<span class="hljs-name"><span class="hljs-built_in">do</span></span>
+    <span class="hljs-comment">; client side function definition</span>
+    (<span class="hljs-keyword">def</span> <span class="hljs-punctuation">,</span><span class="hljs-title">name</span> <span class="hljs-punctuation">,</span>...args
+      (<span class="hljs-name">axios.post</span> (<span class="hljs-name"><span class="hljs-built_in">+</span></span> <span class="hljs-string">&quot;/api/&quot;</span> ``<span class="hljs-punctuation">,</span>name) 
+        <span class="hljs-punctuation">,</span>(<span class="hljs-name">args.reduce</span> 
+           (<span class="hljs-name"><span class="hljs-built_in">fn</span></span> memo arg
+             (<span class="hljs-name">memo.concat</span> `(<span class="hljs-punctuation">,</span>arg <span class="hljs-punctuation">,</span>arg)))
+           (<span class="hljs-name">Array</span> <span class="hljs-string">&quot;:&quot;</span>))))
+    <span class="hljs-comment">; server side</span>
+    (<span class="hljs-name">part</span> <span class="hljs-string">&quot;server.js&quot;</span>
+      (<span class="hljs-name">_defs</span> ``<span class="hljs-punctuation">,</span>name 
+        (<span class="hljs-name"><span class="hljs-built_in">fn</span></span> params
+          (<span class="hljs-name">Array</span> <span class="hljs-punctuation">,</span>...(<span class="hljs-name"><span class="hljs-built_in">for</span></span> arg args 
+                        (<span class="hljs-name"><span class="hljs-built_in">+</span></span> <span class="hljs-string">&quot;params.&quot;</span> arg))))
+        (<span class="hljs-name"><span class="hljs-built_in">fn</span></span> <span class="hljs-punctuation">,</span>...args
+          <span class="hljs-punctuation">,</span>body)))))
+</code></pre>
+<p>And there you have it, <code>defs</code>: the magic wand that turns tedious back-and-forths into a seamless dance between frontend and backend. Enjoy the show!</p>
+<div class="ref"><a href="#table-of-contents">back to contents</a><a href="https://replit.com/@ilyaovdin/jisp-gems">fork me on Replit</a></div></body></html>
